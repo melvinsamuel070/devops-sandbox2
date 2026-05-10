@@ -1,0 +1,10 @@
+{
+  "max_ttl": 3600,
+  "max_active_envs": 5,
+  "blocked_names": [
+    "prod",
+    "production",
+    "admin"
+  ],
+  "require_healthy_platform": true
+}

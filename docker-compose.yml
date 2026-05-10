@@ -1,0 +1,28 @@
+version: '3.9'
+
+services:
+  nginx:
+    image: nginx:latest
+    container_name: sandbox-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/conf.d:/etc/nginx/conf.d
+    networks:
+      - sandbox_net
+    depends_on:
+      - network_init
+
+  # ensures network always exists (fixes your runtime failures)
+  network_init:
+    image: alpine:latest
+    container_name: sandbox-network-init
+    command: ["sh", "-c", "exit 0"]
+    networks:
+      - sandbox_net
+
+networks:
+  sandbox_net:
+    name: sandbox_net
+    driver: bridge
